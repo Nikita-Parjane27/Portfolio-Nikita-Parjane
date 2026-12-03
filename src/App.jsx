@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   ArrowUpRight,
   Box,
@@ -19,11 +19,15 @@ import {
 } from 'lucide-react';
 import Hero3DCanvas from './components/Hero3DCanvas';
 
-function Reveal({ children, delay = 0, className = '' }) {
-  const [visible, setVisible] = React.useState(false);
-  const ref = React.useRef(null);
+// Optional: Paste your free Web3Forms access key here for instant in-page submissions
+const WEB3FORMS_ACCESS_KEY = '7192cfda-e232-4a50-85e3-391a9be8230a';
 
-  React.useEffect(() => {
+// Smooth scroll-reveal wrapper using native IntersectionObserver
+function Reveal({ children, delay = 0, className = '' }) {
+  const [visible, setVisible] = useState(false);
+  const ref = useRef(null);
+
+  useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -49,9 +53,6 @@ function Reveal({ children, delay = 0, className = '' }) {
     </div>
   );
 }
-
-// Optional: Get a free access key at https://web3forms.com/ for instant in-page emails
-const WEB3FORMS_ACCESS_KEY = '7192cfda-e232-4a50-85e3-391a9be8230a';
 
 const PROJECTS = [
   {
@@ -229,7 +230,7 @@ export default function App() {
   const [activeProject, setActiveProject] = useState(null);
   const [modalTab, setModalTab] = useState('preview');
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
-  const [formStatus, setFormStatus] = useState('idle'); // 'idle' | 'sending' | 'sent' | 'fallback'
+  const [formStatus, setFormStatus] = useState('idle');
 
   const categories = [
     'All',
@@ -409,18 +410,15 @@ export default function App() {
       {/* ABOUT & CREDENTIALS */}
       <section id="about" className="border-b border-zinc-800/80 py-20">
         <div className="max-w-6xl mx-auto px-6 grid lg:grid-cols-12 gap-12 items-start">
-          <div className="lg:col-span-4 space-y-5">
+          <Reveal className="lg:col-span-4 space-y-5">
             <div className="text-xs font-mono uppercase tracking-widest text-orange-500">01 / Profile</div>
             <h2 className="text-3xl font-bold tracking-tight">Engineering with precision and purpose.</h2>
 
             {/* Editorial Oval Portrait Card with Smooth Hover Transitions */}
             <div className="group relative rounded-2xl border border-zinc-800 bg-zinc-900/40 hover:border-zinc-700 p-5 transition-all duration-500 hover:shadow-[0_0_40px_-15px_rgba(249,115,22,0.28)]">
               <div className="flex items-center gap-5">
-                {/* Oval Portrait Frame */}
                 <div className="relative shrink-0">
-                  {/* Subtle ambient glow ring on hover */}
                   <div className="absolute -inset-1 rounded-[999px] bg-gradient-to-b from-orange-500/40 via-zinc-700/20 to-emerald-500/30 opacity-0 group-hover:opacity-100 blur-sm transition-opacity duration-500" />
-
                   <div className="relative w-28 h-40 sm:w-32 sm:h-44 rounded-[999px] overflow-hidden border-2 border-zinc-700/90 group-hover:border-orange-500/70 bg-zinc-800 shadow-xl transition-all duration-500">
                     <img
                       src="/img/photo.jpg"
@@ -433,7 +431,6 @@ export default function App() {
                   </div>
                 </div>
 
-                {/* Identity Details */}
                 <div className="space-y-1.5 min-w-0">
                   <div className="font-display font-bold text-lg text-white leading-snug group-hover:text-orange-50 transition-colors">
                     Nikita Ashok Parjane
@@ -447,40 +444,46 @@ export default function App() {
                 </div>
               </div>
             </div>
-          </div>
+          </Reveal>
 
           <div className="lg:col-span-8 space-y-6 text-zinc-300 leading-relaxed">
-            <p>
-              I am a Full-Stack Developer and Software Engineer focused on building production-grade web applications and AI-integrated systems. From designing modular Next.js frontends and NestJS REST APIs during my software engineering internship to deploying containerized Python and Gemini AI pipelines on the cloud, I enjoy owning features end-to-end.
-            </p>
-            <p className="text-zinc-400">
-              My engineering philosophy prioritizes clean system boundaries, predictable API contracts, and responsive user interfaces that solve tangible operational problems—whether automating university NBA accreditation analytics or enabling milestone-backed creator crowdfunding.
-            </p>
+            <Reveal delay={100} className="space-y-6">
+              <p>
+                I am a Full-Stack Developer and Software Engineer focused on building production-grade web applications and AI-integrated systems. From designing modular Next.js frontends and NestJS REST APIs during my software engineering internship to deploying containerized Python and Gemini AI pipelines on the cloud, I enjoy owning features end-to-end.
+              </p>
+              <p className="text-zinc-400">
+                My engineering philosophy prioritizes clean system boundaries, predictable API contracts, and responsive user interfaces that solve tangible operational problems—whether automating university NBA accreditation analytics or enabling milestone-backed creator crowdfunding.
+              </p>
+            </Reveal>
 
             <div id="experience" className="grid sm:grid-cols-2 gap-4 pt-4">
-              <div className="p-5 rounded-xl border border-zinc-800 bg-zinc-900/30 space-y-2">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-mono text-orange-400">EXPERIENCE</span>
-                  <span className="text-xs font-mono text-zinc-500">2026</span>
+              <Reveal delay={180}>
+                <div className="h-full p-5 rounded-xl border border-zinc-800 bg-zinc-900/30 hover:border-zinc-700 transition-colors space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-mono text-orange-400">EXPERIENCE</span>
+                    <span className="text-xs font-mono text-zinc-500">2026</span>
+                  </div>
+                  <div className="font-semibold text-white">Full Stack Development Intern</div>
+                  <div className="text-sm text-zinc-400">LayersIQ Pvt. Ltd.</div>
+                  <p className="text-xs text-zinc-500 leading-relaxed">
+                    Engineered frontend interfaces using Next.js and built scalable backend REST APIs with NestJS in an agile sprint workflow.
+                  </p>
                 </div>
-                <div className="font-semibold text-white">Full Stack Development Intern</div>
-                <div className="text-sm text-zinc-400">LayersIQ Pvt. Ltd.</div>
-                <p className="text-xs text-zinc-500 leading-relaxed">
-                  Engineered frontend interfaces using Next.js and built scalable backend REST APIs with NestJS in an agile sprint workflow.
-                </p>
-              </div>
+              </Reveal>
 
-              <div className="p-5 rounded-xl border border-zinc-800 bg-zinc-900/30 space-y-2">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-mono text-emerald-400">CERTIFICATION</span>
-                  <ShieldCheck className="w-4 h-4 text-emerald-400" />
+              <Reveal delay={260}>
+                <div className="h-full p-5 rounded-xl border border-zinc-800 bg-zinc-900/30 hover:border-zinc-700 transition-colors space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-mono text-emerald-400">CERTIFICATION</span>
+                    <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                  </div>
+                  <div className="font-semibold text-white">OCI Architect Associate</div>
+                  <div className="text-sm text-zinc-400">Oracle Cloud Infrastructure (96% Score)</div>
+                  <p className="text-xs text-zinc-500 leading-relaxed">
+                    Validated expertise in cloud compute, VCN networking, IAM security, storage architecture, and scalable cloud deployments.
+                  </p>
                 </div>
-                <div className="font-semibold text-white">OCI Architect Associate</div>
-                <div className="text-sm text-zinc-400">Oracle Cloud Infrastructure (96% Score)</div>
-                <p className="text-xs text-zinc-500 leading-relaxed">
-                  Validated expertise in cloud compute, VCN networking, IAM security, storage architecture, and scalable cloud deployments.
-                </p>
-              </div>
+              </Reveal>
             </div>
           </div>
         </div>
@@ -489,36 +492,35 @@ export default function App() {
       {/* TECHNICAL STACK */}
       <section id="skills" className="border-b border-zinc-800/80 py-20">
         <div className="max-w-6xl mx-auto px-6 space-y-10">
-          <div>
+          <Reveal>
             <div className="text-xs font-mono uppercase tracking-widest text-orange-500">02 / Capabilities</div>
             <h2 className="text-3xl font-bold tracking-tight mt-2">Technical Stack</h2>
-          </div>
+          </Reveal>
 
           <div className="grid md:grid-cols-3 gap-6">
-            {SKILLS.map((group) => {
+            {SKILLS.map((group, idx) => {
               const Icon = group.icon;
               return (
-                <div
-                  key={group.category}
-                  className="p-6 rounded-xl border border-zinc-800 bg-zinc-900/30 hover:border-zinc-700 transition-colors space-y-4"
-                >
-                  <div className="flex items-center gap-3">
-                    <div className="p-2 rounded-lg bg-zinc-800/80 text-orange-400">
-                      <Icon className="w-5 h-5" />
+                <Reveal key={group.category} delay={idx * 100}>
+                  <div className="h-full p-6 rounded-xl border border-zinc-800 bg-zinc-900/30 hover:border-zinc-700 transition-colors space-y-4">
+                    <div className="flex items-center gap-3">
+                      <div className="p-2 rounded-lg bg-zinc-800/80 text-orange-400">
+                        <Icon className="w-5 h-5" />
+                      </div>
+                      <h3 className="font-semibold text-lg text-white">{group.category}</h3>
                     </div>
-                    <h3 className="font-semibold text-lg text-white">{group.category}</h3>
+                    <div className="flex flex-wrap gap-2">
+                      {group.items.map((skill) => (
+                        <span
+                          key={skill}
+                          className="px-2.5 py-1 text-xs font-mono rounded-md bg-zinc-950 border border-zinc-800 text-zinc-300"
+                        >
+                          {skill}
+                        </span>
+                      ))}
+                    </div>
                   </div>
-                  <div className="flex flex-wrap gap-2">
-                    {group.items.map((skill) => (
-                      <span
-                        key={skill}
-                        className="px-2.5 py-1 text-xs font-mono rounded-md bg-zinc-950 border border-zinc-800 text-zinc-300"
-                      >
-                        {skill}
-                      </span>
-                    ))}
-                  </div>
-                </div>
+                </Reveal>
               );
             })}
           </div>
@@ -528,7 +530,7 @@ export default function App() {
       {/* PROJECTS SECTION */}
       <section id="projects" className="border-b border-zinc-800/80 py-20">
         <div className="max-w-6xl mx-auto px-6 space-y-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div>
               <div className="text-xs font-mono uppercase tracking-widest text-orange-500">03 / Selected Work</div>
               <h2 className="text-3xl font-bold tracking-tight mt-2">Featured Projects</h2>
@@ -539,134 +541,134 @@ export default function App() {
                 <button
                   key={cat}
                   onClick={() => setSelectedCategory(cat)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-colors ${selectedCategory === cat
+                  className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-colors ${
+                    selectedCategory === cat
                       ? 'bg-orange-500 text-zinc-950 font-semibold'
                       : 'bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white'
-                    }`}
+                  }`}
                 >
                   {cat}
                 </button>
               ))}
             </div>
-          </div>
+          </Reveal>
 
           <div className="grid md:grid-cols-2 gap-6">
-            {filteredProjects.map((project) => (
-              <article
-                key={project.id}
-                className="group rounded-2xl border border-zinc-800 bg-zinc-900/30 hover:border-zinc-700 overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1"
-              >
-                <div>
-                  {/* VISUAL PREVIEW / SCREENSHOT FRAME */}
-                  <div
-                    onClick={() => {
-                      setActiveProject(project);
-                      setModalTab('preview');
-                    }}
-                    className={`relative h-52 bg-gradient-to-br ${project.accent} border-b border-zinc-800 p-4 cursor-pointer overflow-hidden`}
-                  >
-                    {project.screenshot ? (
-                      <img
-                        src={project.screenshot}
-                        alt={`${project.title} preview`}
-                        className="w-full h-full object-cover rounded-lg border border-zinc-700/80 shadow-2xl group-hover:scale-[1.02] transition-transform duration-300"
-                      />
-                    ) : (
-                      <div className="w-full h-full rounded-lg border border-zinc-700/80 bg-[#09090B]/90 shadow-2xl p-3.5 flex flex-col justify-between group-hover:scale-[1.02] transition-transform duration-300">
-                        <div className="flex items-center justify-between border-b border-zinc-800 pb-2">
-                          <div className="flex items-center gap-1.5">
-                            <span className="w-2.5 h-2.5 rounded-full bg-zinc-700" />
-                            <span className="w-2.5 h-2.5 rounded-full bg-zinc-700" />
-                            <span className="w-2.5 h-2.5 rounded-full bg-zinc-700" />
-                            <span className="ml-2 text-[10px] font-mono text-zinc-500 truncate max-w-[180px]">
-                              {project.liveUrl.replace('https://', '')}
+            {filteredProjects.map((project, idx) => (
+              <Reveal key={project.id} delay={(idx % 2) * 120}>
+                <article className="h-full group rounded-2xl border border-zinc-800 bg-zinc-900/30 hover:border-zinc-700 overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
+                  <div>
+                    {/* VISUAL PREVIEW / SCREENSHOT FRAME */}
+                    <div
+                      onClick={() => {
+                        setActiveProject(project);
+                        setModalTab('preview');
+                      }}
+                      className={`relative h-52 bg-gradient-to-br ${project.accent} border-b border-zinc-800 p-4 cursor-pointer overflow-hidden`}
+                    >
+                      {project.screenshot ? (
+                        <img
+                          src={project.screenshot}
+                          alt={`${project.title} preview`}
+                          className="w-full h-full object-cover rounded-lg border border-zinc-700/80 shadow-2xl group-hover:scale-[1.02] transition-transform duration-300"
+                        />
+                      ) : (
+                        <div className="w-full h-full rounded-lg border border-zinc-700/80 bg-[#09090B]/90 shadow-2xl p-3.5 flex flex-col justify-between group-hover:scale-[1.02] transition-transform duration-300">
+                          <div className="flex items-center justify-between border-b border-zinc-800 pb-2">
+                            <div className="flex items-center gap-1.5">
+                              <span className="w-2.5 h-2.5 rounded-full bg-zinc-700" />
+                              <span className="w-2.5 h-2.5 rounded-full bg-zinc-700" />
+                              <span className="w-2.5 h-2.5 rounded-full bg-zinc-700" />
+                              <span className="ml-2 text-[10px] font-mono text-zinc-500 truncate max-w-[180px]">
+                                {project.liveUrl.replace('https://', '')}
+                              </span>
+                            </div>
+                            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-800 text-orange-400">
+                              {project.num}
                             </span>
                           </div>
-                          <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-800 text-orange-400">
-                            {project.num}
-                          </span>
-                        </div>
 
-                        <div className="grid grid-cols-3 gap-2 my-auto py-2">
-                          {project.mockStats.map((stat) => (
-                            <div
-                              key={stat.label}
-                              className="p-2 rounded bg-zinc-900/90 border border-zinc-800/90"
-                            >
-                              <div className="text-[10px] text-zinc-500 font-mono truncate">{stat.label}</div>
-                              <div className="text-xs sm:text-sm font-semibold text-zinc-100 mt-0.5">
-                                {stat.value}
+                          <div className="grid grid-cols-3 gap-2 my-auto py-2">
+                            {project.mockStats.map((stat) => (
+                              <div
+                                key={stat.label}
+                                className="p-2 rounded bg-zinc-900/90 border border-zinc-800/90"
+                              >
+                                <div className="text-[10px] text-zinc-500 font-mono truncate">{stat.label}</div>
+                                <div className="text-xs sm:text-sm font-semibold text-zinc-100 mt-0.5">
+                                  {stat.value}
+                                </div>
                               </div>
-                            </div>
-                          ))}
-                        </div>
+                            ))}
+                          </div>
 
-                        <div className="flex items-center justify-between text-[11px] font-mono text-zinc-400">
-                          <span className="flex items-center gap-1.5">
-                            <Terminal className="w-3.5 h-3.5 text-emerald-400" />
-                            {project.architecture[0]} → {project.architecture[1]}
-                          </span>
-                          <span className="text-orange-400 group-hover:underline">Inspect Case Study →</span>
+                          <div className="flex items-center justify-between text-[11px] font-mono text-zinc-400">
+                            <span className="flex items-center gap-1.5">
+                              <Terminal className="w-3.5 h-3.5 text-emerald-400" />
+                              {project.architecture[0]} → {project.architecture[1]}
+                            </span>
+                            <span className="text-orange-400 group-hover:underline">Inspect Case Study →</span>
+                          </div>
                         </div>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* CARD BODY */}
-                  <div className="p-6 space-y-4">
-                    <div className="flex items-start justify-between gap-4">
-                      <div>
-                        <div className="text-xs font-mono text-zinc-500">{project.category}</div>
-                        <h3 className="text-xl font-bold text-white mt-1">{project.title}</h3>
-                        <p className="text-xs text-orange-400 font-medium mt-0.5">{project.subtitle}</p>
-                      </div>
-                      <button
-                        onClick={() => {
-                          setActiveProject(project);
-                          setModalTab('preview');
-                        }}
-                        className="px-2.5 py-1 rounded-md border border-zinc-800 bg-zinc-950 text-xs font-mono text-zinc-300 hover:border-orange-500/50 hover:text-orange-400 transition-colors"
-                      >
-                        Architecture
-                      </button>
+                      )}
                     </div>
 
-                    <p className="text-sm text-zinc-400 leading-relaxed">{project.description}</p>
-
-                    <div className="flex flex-wrap gap-1.5 pt-1">
-                      {project.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="px-2 py-0.5 text-[11px] font-mono rounded bg-zinc-950 border border-zinc-800 text-zinc-300"
+                    {/* CARD BODY */}
+                    <div className="p-6 space-y-4">
+                      <div className="flex items-start justify-between gap-4">
+                        <div>
+                          <div className="text-xs font-mono text-zinc-500">{project.category}</div>
+                          <h3 className="text-xl font-bold text-white mt-1">{project.title}</h3>
+                          <p className="text-xs text-orange-400 font-medium mt-0.5">{project.subtitle}</p>
+                        </div>
+                        <button
+                          onClick={() => {
+                            setActiveProject(project);
+                            setModalTab('preview');
+                          }}
+                          className="px-2.5 py-1 rounded-md border border-zinc-800 bg-zinc-950 text-xs font-mono text-zinc-300 hover:border-orange-500/50 hover:text-orange-400 transition-colors"
                         >
-                          {tag}
-                        </span>
-                      ))}
+                          Architecture
+                        </button>
+                      </div>
+
+                      <p className="text-sm text-zinc-400 leading-relaxed">{project.description}</p>
+
+                      <div className="flex flex-wrap gap-1.5 pt-1">
+                        {project.tags.map((tag) => (
+                          <span
+                            key={tag}
+                            className="px-2 py-0.5 text-[11px] font-mono rounded bg-zinc-950 border border-zinc-800 text-zinc-300"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
                     </div>
                   </div>
-                </div>
 
-                <div className="px-6 py-4 border-t border-zinc-800/80 bg-zinc-950/40 flex items-center justify-between">
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-white hover:text-orange-400 transition-colors"
-                  >
-                    <span>Live Deployment</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-mono text-zinc-400 hover:text-white transition-colors"
-                  >
-                    <FolderGit2 className="w-3.5 h-3.5" />
-                    <span>Source Code</span>
-                  </a>
-                </div>
-              </article>
+                  <div className="px-6 py-4 border-t border-zinc-800/80 bg-zinc-950/40 flex items-center justify-between">
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-white hover:text-orange-400 transition-colors"
+                    >
+                      <span>Live Deployment</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs font-mono text-zinc-400 hover:text-white transition-colors"
+                    >
+                      <FolderGit2 className="w-3.5 h-3.5" />
+                      <span>Source Code</span>
+                    </a>
+                  </div>
+                </article>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -675,7 +677,7 @@ export default function App() {
       {/* CONTACT SECTION */}
       <section id="contact" className="py-20">
         <div className="max-w-6xl mx-auto px-6 grid lg:grid-cols-12 gap-12">
-          <div className="lg:col-span-5 space-y-6">
+          <Reveal className="lg:col-span-5 space-y-6">
             <div className="text-xs font-mono uppercase tracking-widest text-orange-500">04 / Contact</div>
             <h2 className="text-3xl font-bold tracking-tight">Let’s build something reliable.</h2>
             <p className="text-zinc-400 text-sm leading-relaxed">
@@ -729,9 +731,9 @@ export default function App() {
                 <ArrowUpRight className="w-4 h-4 text-zinc-500" />
               </a>
             </div>
-          </div>
+          </Reveal>
 
-          <div className="lg:col-span-7">
+          <Reveal delay={120} className="lg:col-span-7">
             <form
               onSubmit={handleFormSubmit}
               className="p-6 sm:p-8 rounded-2xl border border-zinc-800 bg-zinc-900/30 space-y-5"
@@ -784,10 +786,10 @@ export default function App() {
                     {formStatus === 'sending'
                       ? 'Sending...'
                       : formStatus === 'sent'
-                        ? 'Message Sent!'
-                        : formStatus === 'fallback'
-                          ? 'Opening Mail Client...'
-                          : 'Send Message'}
+                      ? 'Message Sent!'
+                      : formStatus === 'fallback'
+                      ? 'Opening Mail Client...'
+                      : 'Send Message'}
                   </span>
                 </button>
                 {formStatus === 'sent' && (
@@ -797,7 +799,7 @@ export default function App() {
                 )}
               </div>
             </form>
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -836,15 +838,17 @@ export default function App() {
             <div className="flex gap-2 border-b border-zinc-800 pb-3">
               <button
                 onClick={() => setModalTab('preview')}
-                className={`px-3 py-1.5 rounded-md text-xs font-mono ${modalTab === 'preview' ? 'bg-zinc-800 text-white' : 'text-zinc-400 hover:text-white'
-                  }`}
+                className={`px-3 py-1.5 rounded-md text-xs font-mono ${
+                  modalTab === 'preview' ? 'bg-zinc-800 text-white' : 'text-zinc-400 hover:text-white'
+                }`}
               >
                 Key Highlights
               </button>
               <button
                 onClick={() => setModalTab('architecture')}
-                className={`px-3 py-1.5 rounded-md text-xs font-mono ${modalTab === 'architecture' ? 'bg-zinc-800 text-white' : 'text-zinc-400 hover:text-white'
-                  }`}
+                className={`px-3 py-1.5 rounded-md text-xs font-mono ${
+                  modalTab === 'architecture' ? 'bg-zinc-800 text-white' : 'text-zinc-400 hover:text-white'
+                }`}
               >
                 System Architecture
               </button>
