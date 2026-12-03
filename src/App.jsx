@@ -57,28 +57,28 @@ function Reveal({ children, delay = 0, className = '' }) {
 
 const PROJECTS = [
   {
-    id: 'pragyan-ai',
-    num: '01',
-    title: 'PRAGYAN AI',
-    subtitle: 'Multi-Format AI Summarization & Sentiment Engine',
-    category: 'AI & Full-Stack',
-    screenshot: '', // Set to '/projects/pragyan.png' once screenshot is added
-    accent: 'from-orange-500/20 via-amber-500/10 to-zinc-900',
-    tags: ['React', 'Flask', 'Python', 'PostgreSQL', 'Generative AI'],
-    liveUrl: 'https://pragyan-ai-summarizer.netlify.app/',
-    githubUrl: 'https://github.com/Nikita-Parjane27/Pragyan-AI-Summarization',
+    id: 'pras',
+    num: '04',
+    title: 'PRAS (MeritScope)',
+    subtitle: 'Progressive Result Analysis & NBA Criterion 4 System',
+    category: 'Enterprise Web',
+    screenshot: '', // Set to '/projects/pras.png' once screenshot is added
+    accent: 'from-blue-500/20 via-indigo-500/10 to-zinc-900',
+    tags: ['React', 'Vite', 'Node.js', 'ExcelJS', 'Analytics'],
+    liveUrl: 'https://github.com/Nikita-Parjane27', // Update with PRAS live URL
+    githubUrl: 'https://github.com/Nikita-Parjane27/PRAS-Progressive_Result_Analysis', // Update with PRAS repo URL
     description:
-      'An AI-powered multi-format summarization and sentiment analysis platform built with React, Flask, and Generative AI models to extract structured insights from text, documents, images, audio, video, and Excel sheets in real time.',
+      'Full-stack academic analytics platform that parses semester-wise university Excel result sheets by Hall Ticket Number and automates NBA Criterion 4 accreditation reporting for engineering departments.',
     highlights: [
-      'Unified multi-modal ingestion pipeline supporting PDF, DOCX, XLSX, audio, and image inputs',
-      'Real-time sentiment scoring and executive key-point extraction via REST APIs',
-      'Persistent analysis history and exportable reports backed by PostgreSQL'
+      'Automated multi-semester Excel sheet ingestion and student progression tracking',
+      'One-click generation of NBA Criterion 4 success index and backlog metrics',
+      'Interactive cohort comparison charts for department faculty'
     ],
-    architecture: ['Client (React + Vite)', 'Flask Inference API', 'Multi-Modal Parsers + LLM', 'PostgreSQL Storage'],
+    architecture: ['React + Vite Dashboard', 'Node.js Parser Engine', 'Hall-Ticket Normalizer', 'NBA Report Generator'],
     mockStats: [
-      { label: 'Supported Formats', value: '6 Types' },
-      { label: 'Avg Latency', value: '1.4s' },
-      { label: 'Sentiment Accuracy', value: '94.2%' }
+      { label: 'Report Speedup', value: '95% Faster' },
+      { label: 'Compliance', value: 'NBA Crit. 4' },
+      { label: 'Batch Parsing', value: '500+ Rows' }
     ]
   },
   {
@@ -107,6 +107,31 @@ const PROJECTS = [
     ]
   },
   {
+    id: 'pragyan-ai',
+    num: '01',
+    title: 'PRAGYAN AI',
+    subtitle: 'Multi-Format AI Summarization & Sentiment Engine',
+    category: 'AI & Full-Stack',
+    screenshot: '', // Set to '/projects/pragyan.png' once screenshot is added
+    accent: 'from-orange-500/20 via-amber-500/10 to-zinc-900',
+    tags: ['React', 'Flask', 'Python', 'PostgreSQL', 'Generative AI'],
+    liveUrl: 'https://pragyan-ai-summarizer.netlify.app/',
+    githubUrl: 'https://github.com/Nikita-Parjane27/Pragyan-AI-Summarization',
+    description:
+      'An AI-powered multi-format summarization and sentiment analysis platform built with React, Flask, and Generative AI models to extract structured insights from text, documents, images, audio, video, and Excel sheets in real time.',
+    highlights: [
+      'Unified multi-modal ingestion pipeline supporting PDF, DOCX, XLSX, audio, and image inputs',
+      'Real-time sentiment scoring and executive key-point extraction via REST APIs',
+      'Persistent analysis history and exportable reports backed by PostgreSQL'
+    ],
+    architecture: ['Client (React + Vite)', 'Flask Inference API', 'Multi-Modal Parsers + LLM', 'PostgreSQL Storage'],
+    mockStats: [
+      { label: 'Supported Formats', value: '6 Types' },
+      { label: 'Avg Latency', value: '1.4s' },
+      { label: 'Sentiment Accuracy', value: '94.2%' }
+    ]
+  },
+  {
     id: 'gemini-journal',
     num: '03',
     title: 'Personal Gemini Journal',
@@ -115,8 +140,7 @@ const PROJECTS = [
     screenshot: '', // Set to '/projects/gemini-journal.png' once screenshot is added
     accent: 'from-cyan-500/20 via-sky-500/10 to-zinc-900',
     tags: ['Python', 'Streamlit', 'Google Cloud Run', 'Firestore', 'Gemini API'],
-    liveUrl: 'https://github.com/Nikita-Parjane27', // Update with Cloud Run / repo URL
-    githubUrl: 'https://github.com/Nikita-Parjane27', // Update with specific repo URL
+    githubUrl: 'https://github.com/Nikita-Parjane27/personal-gemini-journal-fullstack', // Update with specific repo URL
     description:
       'Containerized AI journaling application deployed on Google Cloud Run with Firebase Authentication, per-user Cloud Firestore isolation, and semantic Retrieval-Augmented Generation (RAG) memory search.',
     highlights: [
@@ -129,31 +153,6 @@ const PROJECTS = [
       { label: 'Runtime', value: 'Cloud Run' },
       { label: 'Retrieval', value: 'Semantic RAG' },
       { label: 'Database', value: 'Firestore' }
-    ]
-  },
-  {
-    id: 'pras',
-    num: '04',
-    title: 'PRAS (MeritScope)',
-    subtitle: 'Progressive Result Analysis & NBA Criterion 4 System',
-    category: 'Enterprise Web',
-    screenshot: '', // Set to '/projects/pras.png' once screenshot is added
-    accent: 'from-blue-500/20 via-indigo-500/10 to-zinc-900',
-    tags: ['React', 'Vite', 'Node.js', 'ExcelJS', 'Analytics'],
-    liveUrl: 'https://github.com/Nikita-Parjane27', // Update with PRAS live URL
-    githubUrl: 'https://github.com/Nikita-Parjane27', // Update with PRAS repo URL
-    description:
-      'Full-stack academic analytics platform that parses semester-wise university Excel result sheets by Hall Ticket Number and automates NBA Criterion 4 accreditation reporting for engineering departments.',
-    highlights: [
-      'Automated multi-semester Excel sheet ingestion and student progression tracking',
-      'One-click generation of NBA Criterion 4 success index and backlog metrics',
-      'Interactive cohort comparison charts for department faculty'
-    ],
-    architecture: ['React + Vite Dashboard', 'Node.js Parser Engine', 'Hall-Ticket Normalizer', 'NBA Report Generator'],
-    mockStats: [
-      { label: 'Report Speedup', value: '95% Faster' },
-      { label: 'Compliance', value: 'NBA Crit. 4' },
-      { label: 'Batch Parsing', value: '500+ Rows' }
     ]
   },
   {
