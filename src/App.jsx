@@ -469,7 +469,7 @@ export default function App() {
                   <div className="absolute -inset-1 rounded-[999px] bg-gradient-to-b from-orange-500/40 via-zinc-700/20 to-emerald-500/30 opacity-0 group-hover:opacity-100 blur-sm transition-opacity duration-500" />
                   <div className="relative w-28 h-40 sm:w-32 sm:h-44 rounded-[999px] overflow-hidden border-2 border-zinc-700/90 group-hover:border-orange-500/70 bg-zinc-800 shadow-xl transition-all duration-500">
                     <img
-                      src="/img/photo.png"
+                      src="/img/photo.jpg"
                       alt="Nikita Ashok Parjane"
                       onError={(e) => {
                         e.currentTarget.style.display = 'none';
