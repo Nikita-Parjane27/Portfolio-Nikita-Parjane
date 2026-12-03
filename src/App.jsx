@@ -582,12 +582,6 @@ export default function App() {
             <div>
               <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-orange-500">
                 <span>03 / Selected Work</span>
-                {githubStats.totalRepos && (
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10px]">
-                    <GitBranch className="w-3 h-3" />
-                    <span>LIVE GITHUB SYNC</span>
-                  </span>
-                )}
               </div>
               <h2 className="text-3xl font-bold tracking-tight mt-2">Featured Projects</h2>
             </div>
