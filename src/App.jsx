@@ -7,6 +7,7 @@ import {
   ExternalLink,
   FileText,
   FolderGit2,
+  GitBranch,
   Github,
   Layers,
   Linkedin,
@@ -14,15 +15,16 @@ import {
   Send,
   Server,
   ShieldCheck,
+  Star,
   Terminal,
   X
 } from 'lucide-react';
 import Hero3DCanvas from './components/Hero3DCanvas';
+import PortfolioAssistant from './components/PortfolioAssistant';
 
 // Optional: Paste your free Web3Forms access key here for instant in-page submissions
-const WEB3FORMS_ACCESS_KEY = '7192cfda-e232-4a50-85e3-391a9be8230a';
+const WEB3FORMS_ACCESS_KEY = '';
 
-// Smooth scroll-reveal wrapper using native IntersectionObserver
 function Reveal({ children, delay = 0, className = '' }) {
   const [visible, setVisible] = useState(false);
   const ref = useRef(null);
@@ -98,7 +100,7 @@ const PROJECTS = [
       'Secure Razorpay webhook verification and milestone-gated escrow release logic',
       'Role-based JWT authentication and real-time campaign analytics with Supabase'
     ],
-    architecture: ['React Frontend', 'Node.js + Express REST API', 'Razorpay + Gemini 2.5 Flash', 'Supabase PostgreSQL'],
+    architecture: ['React Frontend', 'Node.js + Express REST API', 'Razorpay + Gemini AI', 'Supabase PostgreSQL'],
     mockStats: [
       { label: 'AI Creator Tools', value: '5 Modules' },
       { label: 'Payment Gateway', value: 'Razorpay' },
@@ -139,8 +141,8 @@ const PROJECTS = [
     screenshot: '', // Set to '/projects/pras.png' once screenshot is added
     accent: 'from-blue-500/20 via-indigo-500/10 to-zinc-900',
     tags: ['React', 'Vite', 'Node.js', 'ExcelJS', 'Analytics'],
-    liveUrl: 'https://github.com/Nikita-Parjane27', // Update with PRAS repo/live URL
-    githubUrl: 'https://github.com/Nikita-Parjane27', // Update with PRAS repo URL
+    liveUrl: 'https://github.com/Nikita-Parjane27',
+    githubUrl: 'https://github.com/Nikita-Parjane27',
     description:
       'Full-stack academic analytics platform that parses semester-wise university Excel result sheets by Hall Ticket Number and automates NBA Criterion 4 accreditation reporting for engineering departments.',
     highlights: [
@@ -231,6 +233,28 @@ export default function App() {
   const [modalTab, setModalTab] = useState('preview');
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [formStatus, setFormStatus] = useState('idle');
+  const [githubStats, setGithubStats] = useState({ repos: {}, totalRepos: null });
+
+  useEffect(() => {
+    fetch('https://api.github.com/users/Nikita-Parjane27/repos?per_page=100')
+      .then((res) => (res.ok ? res.json() : []))
+      .then((data) => {
+        if (!Array.isArray(data)) return;
+        const repoMap = {};
+        data.forEach((repo) => {
+          repoMap[repo.name.toLowerCase()] = {
+            stars: repo.stargazers_count,
+            language: repo.language,
+            updatedAt: new Date(repo.updated_at).toLocaleDateString('en-US', {
+              month: 'short',
+              year: 'numeric'
+            })
+          };
+        });
+        setGithubStats({ repos: repoMap, totalRepos: data.length });
+      })
+      .catch(() => {});
+  }, []);
 
   const categories = [
     'All',
@@ -385,8 +409,12 @@ export default function App() {
                 <div className="text-xs text-zinc-500 font-mono mt-0.5">Frontend Architecture</div>
               </div>
               <div>
-                <div className="font-display text-xl font-bold text-white">Node / FastAPI</div>
-                <div className="text-xs text-zinc-500 font-mono mt-0.5">Backend &amp; APIs</div>
+                <div className="font-display text-xl font-bold text-white">
+                  {githubStats.totalRepos ? `${githubStats.totalRepos}+ Repos` : 'Node / FastAPI'}
+                </div>
+                <div className="text-xs text-zinc-500 font-mono mt-0.5">
+                  {githubStats.totalRepos ? 'Live GitHub Activity' : 'Backend & APIs'}
+                </div>
               </div>
               <div>
                 <div className="font-display text-xl font-bold text-emerald-400">OCI 96%</div>
@@ -414,7 +442,6 @@ export default function App() {
             <div className="text-xs font-mono uppercase tracking-widest text-orange-500">01 / Profile</div>
             <h2 className="text-3xl font-bold tracking-tight">Engineering with precision and purpose.</h2>
 
-            {/* Editorial Oval Portrait Card with Smooth Hover Transitions */}
             <div className="group relative rounded-2xl border border-zinc-800 bg-zinc-900/40 hover:border-zinc-700 p-5 transition-all duration-500 hover:shadow-[0_0_40px_-15px_rgba(249,115,22,0.28)]">
               <div className="flex items-center gap-5">
                 <div className="relative shrink-0">
@@ -532,7 +559,15 @@ export default function App() {
         <div className="max-w-6xl mx-auto px-6 space-y-10">
           <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div>
-              <div className="text-xs font-mono uppercase tracking-widest text-orange-500">03 / Selected Work</div>
+              <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-orange-500">
+                <span>03 / Selected Work</span>
+                {githubStats.totalRepos && (
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10px]">
+                    <GitBranch className="w-3 h-3" />
+                    <span>LIVE GITHUB SYNC</span>
+                  </span>
+                )}
+              </div>
               <h2 className="text-3xl font-bold tracking-tight mt-2">Featured Projects</h2>
             </div>
 
@@ -554,122 +589,135 @@ export default function App() {
           </Reveal>
 
           <div className="grid md:grid-cols-2 gap-6">
-            {filteredProjects.map((project, idx) => (
-              <Reveal key={project.id} delay={(idx % 2) * 120}>
-                <article className="h-full group rounded-2xl border border-zinc-800 bg-zinc-900/30 hover:border-zinc-700 overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
-                  <div>
-                    {/* VISUAL PREVIEW / SCREENSHOT FRAME */}
-                    <div
-                      onClick={() => {
-                        setActiveProject(project);
-                        setModalTab('preview');
-                      }}
-                      className={`relative h-52 bg-gradient-to-br ${project.accent} border-b border-zinc-800 p-4 cursor-pointer overflow-hidden`}
-                    >
-                      {project.screenshot ? (
-                        <img
-                          src={project.screenshot}
-                          alt={`${project.title} preview`}
-                          className="w-full h-full object-cover rounded-lg border border-zinc-700/80 shadow-2xl group-hover:scale-[1.02] transition-transform duration-300"
-                        />
-                      ) : (
-                        <div className="w-full h-full rounded-lg border border-zinc-700/80 bg-[#09090B]/90 shadow-2xl p-3.5 flex flex-col justify-between group-hover:scale-[1.02] transition-transform duration-300">
-                          <div className="flex items-center justify-between border-b border-zinc-800 pb-2">
-                            <div className="flex items-center gap-1.5">
-                              <span className="w-2.5 h-2.5 rounded-full bg-zinc-700" />
-                              <span className="w-2.5 h-2.5 rounded-full bg-zinc-700" />
-                              <span className="w-2.5 h-2.5 rounded-full bg-zinc-700" />
-                              <span className="ml-2 text-[10px] font-mono text-zinc-500 truncate max-w-[180px]">
-                                {project.liveUrl.replace('https://', '')}
+            {filteredProjects.map((project, idx) => {
+              const repoSlug = project.githubUrl.split('/').pop()?.toLowerCase();
+              const liveRepo = githubStats.repos[repoSlug];
+
+              return (
+                <Reveal key={project.id} delay={(idx % 2) * 120}>
+                  <article className="h-full group rounded-2xl border border-zinc-800 bg-zinc-900/30 hover:border-zinc-700 overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
+                    <div>
+                      <div
+                        onClick={() => {
+                          setActiveProject(project);
+                          setModalTab('preview');
+                        }}
+                        className={`relative h-52 bg-gradient-to-br ${project.accent} border-b border-zinc-800 p-4 cursor-pointer overflow-hidden`}
+                      >
+                        {project.screenshot ? (
+                          <img
+                            src={project.screenshot}
+                            alt={`${project.title} preview`}
+                            className="w-full h-full object-cover rounded-lg border border-zinc-700/80 shadow-2xl group-hover:scale-[1.02] transition-transform duration-300"
+                          />
+                        ) : (
+                          <div className="w-full h-full rounded-lg border border-zinc-700/80 bg-[#09090B]/90 shadow-2xl p-3.5 flex flex-col justify-between group-hover:scale-[1.02] transition-transform duration-300">
+                            <div className="flex items-center justify-between border-b border-zinc-800 pb-2">
+                              <div className="flex items-center gap-1.5">
+                                <span className="w-2.5 h-2.5 rounded-full bg-zinc-700" />
+                                <span className="w-2.5 h-2.5 rounded-full bg-zinc-700" />
+                                <span className="w-2.5 h-2.5 rounded-full bg-zinc-700" />
+                                <span className="ml-2 text-[10px] font-mono text-zinc-500 truncate max-w-[180px]">
+                                  {project.liveUrl.replace('https://', '')}
+                                </span>
+                              </div>
+                              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-800 text-orange-400">
+                                {project.num}
                               </span>
                             </div>
-                            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-800 text-orange-400">
-                              {project.num}
-                            </span>
-                          </div>
 
-                          <div className="grid grid-cols-3 gap-2 my-auto py-2">
-                            {project.mockStats.map((stat) => (
-                              <div
-                                key={stat.label}
-                                className="p-2 rounded bg-zinc-900/90 border border-zinc-800/90"
-                              >
-                                <div className="text-[10px] text-zinc-500 font-mono truncate">{stat.label}</div>
-                                <div className="text-xs sm:text-sm font-semibold text-zinc-100 mt-0.5">
-                                  {stat.value}
+                            <div className="grid grid-cols-3 gap-2 my-auto py-2">
+                              {project.mockStats.map((stat) => (
+                                <div
+                                  key={stat.label}
+                                  className="p-2 rounded bg-zinc-900/90 border border-zinc-800/90"
+                                >
+                                  <div className="text-[10px] text-zinc-500 font-mono truncate">{stat.label}</div>
+                                  <div className="text-xs sm:text-sm font-semibold text-zinc-100 mt-0.5">
+                                    {stat.value}
+                                  </div>
                                 </div>
-                              </div>
-                            ))}
-                          </div>
+                              ))}
+                            </div>
 
-                          <div className="flex items-center justify-between text-[11px] font-mono text-zinc-400">
-                            <span className="flex items-center gap-1.5">
-                              <Terminal className="w-3.5 h-3.5 text-emerald-400" />
-                              {project.architecture[0]} → {project.architecture[1]}
-                            </span>
-                            <span className="text-orange-400 group-hover:underline">Inspect Case Study →</span>
+                            <div className="flex items-center justify-between text-[11px] font-mono text-zinc-400">
+                              <span className="flex items-center gap-1.5">
+                                <Terminal className="w-3.5 h-3.5 text-emerald-400" />
+                                {project.architecture[0]} → {project.architecture[1]}
+                              </span>
+                              <span className="text-orange-400 group-hover:underline">Inspect Case Study →</span>
+                            </div>
                           </div>
-                        </div>
-                      )}
-                    </div>
-
-                    {/* CARD BODY */}
-                    <div className="p-6 space-y-4">
-                      <div className="flex items-start justify-between gap-4">
-                        <div>
-                          <div className="text-xs font-mono text-zinc-500">{project.category}</div>
-                          <h3 className="text-xl font-bold text-white mt-1">{project.title}</h3>
-                          <p className="text-xs text-orange-400 font-medium mt-0.5">{project.subtitle}</p>
-                        </div>
-                        <button
-                          onClick={() => {
-                            setActiveProject(project);
-                            setModalTab('preview');
-                          }}
-                          className="px-2.5 py-1 rounded-md border border-zinc-800 bg-zinc-950 text-xs font-mono text-zinc-300 hover:border-orange-500/50 hover:text-orange-400 transition-colors"
-                        >
-                          Architecture
-                        </button>
+                        )}
                       </div>
 
-                      <p className="text-sm text-zinc-400 leading-relaxed">{project.description}</p>
-
-                      <div className="flex flex-wrap gap-1.5 pt-1">
-                        {project.tags.map((tag) => (
-                          <span
-                            key={tag}
-                            className="px-2 py-0.5 text-[11px] font-mono rounded bg-zinc-950 border border-zinc-800 text-zinc-300"
+                      <div className="p-6 space-y-4">
+                        <div className="flex items-start justify-between gap-4">
+                          <div>
+                            <div className="text-xs font-mono text-zinc-500">{project.category}</div>
+                            <h3 className="text-xl font-bold text-white mt-1">{project.title}</h3>
+                            <p className="text-xs text-orange-400 font-medium mt-0.5">{project.subtitle}</p>
+                          </div>
+                          <button
+                            onClick={() => {
+                              setActiveProject(project);
+                              setModalTab('preview');
+                            }}
+                            className="px-2.5 py-1 rounded-md border border-zinc-800 bg-zinc-950 text-xs font-mono text-zinc-300 hover:border-orange-500/50 hover:text-orange-400 transition-colors"
                           >
-                            {tag}
-                          </span>
-                        ))}
+                            Architecture
+                          </button>
+                        </div>
+
+                        <p className="text-sm text-zinc-400 leading-relaxed">{project.description}</p>
+
+                        <div className="flex flex-wrap gap-1.5 pt-1">
+                          {project.tags.map((tag) => (
+                            <span
+                              key={tag}
+                              className="px-2 py-0.5 text-[11px] font-mono rounded bg-zinc-950 border border-zinc-800 text-zinc-300"
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
                       </div>
                     </div>
-                  </div>
 
-                  <div className="px-6 py-4 border-t border-zinc-800/80 bg-zinc-950/40 flex items-center justify-between">
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-white hover:text-orange-400 transition-colors"
-                    >
-                      <span>Live Deployment</span>
-                      <ExternalLink className="w-3.5 h-3.5" />
-                    </a>
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-mono text-zinc-400 hover:text-white transition-colors"
-                    >
-                      <FolderGit2 className="w-3.5 h-3.5" />
-                      <span>Source Code</span>
-                    </a>
-                  </div>
-                </article>
-              </Reveal>
-            ))}
+                    <div className="px-6 py-4 border-t border-zinc-800/80 bg-zinc-950/40 flex flex-wrap items-center justify-between gap-2">
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-white hover:text-orange-400 transition-colors"
+                      >
+                        <span>Live Deployment</span>
+                        <ExternalLink className="w-3.5 h-3.5" />
+                      </a>
+
+                      <div className="flex items-center gap-3">
+                        {liveRepo && (
+                          <span className="inline-flex items-center gap-1 text-[11px] font-mono text-zinc-500">
+                            <Star className="w-3 h-3 text-amber-400" />
+                            <span>{liveRepo.stars}</span>
+                            <span>· {liveRepo.updatedAt}</span>
+                          </span>
+                        )}
+                        <a
+                          href={project.githubUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-1.5 text-xs font-mono text-zinc-400 hover:text-white transition-colors"
+                        >
+                          <FolderGit2 className="w-3.5 h-3.5" />
+                          <span>Source Code</span>
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+                </Reveal>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -915,6 +963,9 @@ export default function App() {
           </div>
         </div>
       )}
+
+      {/* FLOATING AI PORTFOLIO ASSISTANT */}
+      <PortfolioAssistant />
     </div>
   );
 }
