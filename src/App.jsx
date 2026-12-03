@@ -19,6 +19,37 @@ import {
 } from 'lucide-react';
 import Hero3DCanvas from './components/Hero3DCanvas';
 
+function Reveal({ children, delay = 0, className = '' }) {
+  const [visible, setVisible] = React.useState(false);
+  const ref = React.useRef(null);
+
+  React.useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.12 }
+    );
+    if (ref.current) observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={ref}
+      style={{ transitionDelay: `${delay}ms` }}
+      className={`transition-all duration-700 ease-out ${
+        visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
+      } ${className}`}
+    >
+      {children}
+    </div>
+  );
+}
+
 // Optional: Get a free access key at https://web3forms.com/ for instant in-page emails
 const WEB3FORMS_ACCESS_KEY = '7192cfda-e232-4a50-85e3-391a9be8230a';
 
@@ -378,23 +409,41 @@ export default function App() {
       {/* ABOUT & CREDENTIALS */}
       <section id="about" className="border-b border-zinc-800/80 py-20">
         <div className="max-w-6xl mx-auto px-6 grid lg:grid-cols-12 gap-12 items-start">
-          <div className="lg:col-span-4 space-y-4">
+          <div className="lg:col-span-4 space-y-5">
             <div className="text-xs font-mono uppercase tracking-widest text-orange-500">01 / Profile</div>
             <h2 className="text-3xl font-bold tracking-tight">Engineering with precision and purpose.</h2>
-            <div className="rounded-xl border border-zinc-800 bg-zinc-900/40 p-4 space-y-3">
-              <div className="flex items-center gap-3">
-                <img
-                  src="/img/photo.jpg"
-                  alt="Nikita Parjane"
-                  onError={(e) => {
-                    e.currentTarget.style.display = 'none';
-                  }}
-                  className="w-14 h-14 rounded-lg object-cover border border-zinc-700 bg-zinc-800"
-                />
-                <div>
-                  <div className="font-semibold text-white">Nikita Ashok Parjane</div>
-                  <div className="text-xs text-zinc-400">B.Tech Computer Science &amp; Design (2027)</div>
-                  <div className="text-xs text-zinc-500 font-mono mt-0.5">MIT Chhatrapati Sambhajinagar</div>
+
+            {/* Editorial Oval Portrait Card with Smooth Hover Transitions */}
+            <div className="group relative rounded-2xl border border-zinc-800 bg-zinc-900/40 hover:border-zinc-700 p-5 transition-all duration-500 hover:shadow-[0_0_40px_-15px_rgba(249,115,22,0.28)]">
+              <div className="flex items-center gap-5">
+                {/* Oval Portrait Frame */}
+                <div className="relative shrink-0">
+                  {/* Subtle ambient glow ring on hover */}
+                  <div className="absolute -inset-1 rounded-[999px] bg-gradient-to-b from-orange-500/40 via-zinc-700/20 to-emerald-500/30 opacity-0 group-hover:opacity-100 blur-sm transition-opacity duration-500" />
+
+                  <div className="relative w-28 h-40 sm:w-32 sm:h-44 rounded-[999px] overflow-hidden border-2 border-zinc-700/90 group-hover:border-orange-500/70 bg-zinc-800 shadow-xl transition-all duration-500">
+                    <img
+                      src="/img/photo.jpg"
+                      alt="Nikita Ashok Parjane"
+                      onError={(e) => {
+                        e.currentTarget.style.display = 'none';
+                      }}
+                      className="w-full h-full object-cover object-top scale-100 group-hover:scale-105 transition-transform duration-700 ease-out"
+                    />
+                  </div>
+                </div>
+
+                {/* Identity Details */}
+                <div className="space-y-1.5 min-w-0">
+                  <div className="font-display font-bold text-lg text-white leading-snug group-hover:text-orange-50 transition-colors">
+                    Nikita Ashok Parjane
+                  </div>
+                  <div className="text-xs text-zinc-300 leading-relaxed">
+                    B.Tech Computer Science &amp; Design (2027)
+                  </div>
+                  <div className="text-[11px] text-zinc-500 font-mono leading-relaxed pt-1">
+                    MIT Chhatrapati Sambhajinagar
+                  </div>
                 </div>
               </div>
             </div>
@@ -490,11 +539,10 @@ export default function App() {
                 <button
                   key={cat}
                   onClick={() => setSelectedCategory(cat)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-colors ${
-                    selectedCategory === cat
+                  className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-colors ${selectedCategory === cat
                       ? 'bg-orange-500 text-zinc-950 font-semibold'
                       : 'bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white'
-                  }`}
+                    }`}
                 >
                   {cat}
                 </button>
@@ -736,10 +784,10 @@ export default function App() {
                     {formStatus === 'sending'
                       ? 'Sending...'
                       : formStatus === 'sent'
-                      ? 'Message Sent!'
-                      : formStatus === 'fallback'
-                      ? 'Opening Mail Client...'
-                      : 'Send Message'}
+                        ? 'Message Sent!'
+                        : formStatus === 'fallback'
+                          ? 'Opening Mail Client...'
+                          : 'Send Message'}
                   </span>
                 </button>
                 {formStatus === 'sent' && (
@@ -788,17 +836,15 @@ export default function App() {
             <div className="flex gap-2 border-b border-zinc-800 pb-3">
               <button
                 onClick={() => setModalTab('preview')}
-                className={`px-3 py-1.5 rounded-md text-xs font-mono ${
-                  modalTab === 'preview' ? 'bg-zinc-800 text-white' : 'text-zinc-400 hover:text-white'
-                }`}
+                className={`px-3 py-1.5 rounded-md text-xs font-mono ${modalTab === 'preview' ? 'bg-zinc-800 text-white' : 'text-zinc-400 hover:text-white'
+                  }`}
               >
                 Key Highlights
               </button>
               <button
                 onClick={() => setModalTab('architecture')}
-                className={`px-3 py-1.5 rounded-md text-xs font-mono ${
-                  modalTab === 'architecture' ? 'bg-zinc-800 text-white' : 'text-zinc-400 hover:text-white'
-                }`}
+                className={`px-3 py-1.5 rounded-md text-xs font-mono ${modalTab === 'architecture' ? 'bg-zinc-800 text-white' : 'text-zinc-400 hover:text-white'
+                  }`}
               >
                 System Architecture
               </button>
