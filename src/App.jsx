@@ -449,7 +449,6 @@ export default function App() {
             <div className="rounded-2xl border border-zinc-800 bg-zinc-950/60 backdrop-blur-sm p-2 relative">
               <div className="absolute top-3 left-4 z-10 flex items-center gap-1.5 text-[11px] font-mono text-zinc-500">
                 <Box className="w-3.5 h-3.5 text-orange-500" />
-                <span>INTERACTIVE 3D MESH · DRAG TO ROTATE</span>
               </div>
               <Hero3DCanvas />
             </div>
