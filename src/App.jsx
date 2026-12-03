@@ -22,8 +22,8 @@ import {
 import Hero3DCanvas from './components/Hero3DCanvas';
 import PortfolioAssistant from './components/PortfolioAssistant';
 
-// Optional: Paste your free Web3Forms access key here for instant in-page submissions
-const WEB3FORMS_ACCESS_KEY = '';
+// Paste your free Web3Forms access key here for instant in-page submissions
+const WEB3FORMS_ACCESS_KEY = '7192cfda-e232-4a50-85e3-391a9be8230a';
 
 function Reveal({ children, delay = 0, className = '' }) {
   const [visible, setVisible] = useState(false);
@@ -47,9 +47,8 @@ function Reveal({ children, delay = 0, className = '' }) {
     <div
       ref={ref}
       style={{ transitionDelay: `${delay}ms` }}
-      className={`transition-all duration-700 ease-out ${
-        visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
-      } ${className}`}
+      className={`transition-all duration-700 ease-out ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
+        } ${className}`}
     >
       {children}
     </div>
@@ -116,8 +115,8 @@ const PROJECTS = [
     screenshot: '', // Set to '/projects/gemini-journal.png' once screenshot is added
     accent: 'from-cyan-500/20 via-sky-500/10 to-zinc-900',
     tags: ['Python', 'Streamlit', 'Google Cloud Run', 'Firestore', 'Gemini API'],
-    liveUrl: 'https://github.com/Nikita-Parjane27',
-    githubUrl: 'https://github.com/Nikita-Parjane27',
+    liveUrl: 'https://github.com/Nikita-Parjane27', // Update with Cloud Run / repo URL
+    githubUrl: 'https://github.com/Nikita-Parjane27', // Update with specific repo URL
     description:
       'Containerized AI journaling application deployed on Google Cloud Run with Firebase Authentication, per-user Cloud Firestore isolation, and semantic Retrieval-Augmented Generation (RAG) memory search.',
     highlights: [
@@ -141,8 +140,8 @@ const PROJECTS = [
     screenshot: '', // Set to '/projects/pras.png' once screenshot is added
     accent: 'from-blue-500/20 via-indigo-500/10 to-zinc-900',
     tags: ['React', 'Vite', 'Node.js', 'ExcelJS', 'Analytics'],
-    liveUrl: 'https://github.com/Nikita-Parjane27',
-    githubUrl: 'https://github.com/Nikita-Parjane27',
+    liveUrl: 'https://github.com/Nikita-Parjane27', // Update with PRAS live URL
+    githubUrl: 'https://github.com/Nikita-Parjane27', // Update with PRAS repo URL
     description:
       'Full-stack academic analytics platform that parses semester-wise university Excel result sheets by Hall Ticket Number and automates NBA Criterion 4 accreditation reporting for engineering departments.',
     highlights: [
@@ -233,7 +232,12 @@ export default function App() {
   const [modalTab, setModalTab] = useState('preview');
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [formStatus, setFormStatus] = useState('idle');
-  const [githubStats, setGithubStats] = useState({ repos: {}, totalRepos: null });
+  const [githubStats, setGithubStats] = useState({
+    repos: {},
+    totalRepos: null,
+    totalStars: 0,
+    topLanguages: []
+  });
 
   useEffect(() => {
     fetch('https://api.github.com/users/Nikita-Parjane27/repos?per_page=100')
@@ -241,7 +245,14 @@ export default function App() {
       .then((data) => {
         if (!Array.isArray(data)) return;
         const repoMap = {};
+        const langCounts = {};
+        let starsSum = 0;
+
         data.forEach((repo) => {
+          starsSum += repo.stargazers_count || 0;
+          if (repo.language) {
+            langCounts[repo.language] = (langCounts[repo.language] || 0) + 1;
+          }
           repoMap[repo.name.toLowerCase()] = {
             stars: repo.stargazers_count,
             language: repo.language,
@@ -251,9 +262,20 @@ export default function App() {
             })
           };
         });
-        setGithubStats({ repos: repoMap, totalRepos: data.length });
+
+        const sortedLangs = Object.entries(langCounts)
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 3)
+          .map(([lang]) => lang);
+
+        setGithubStats({
+          repos: repoMap,
+          totalRepos: data.length,
+          totalStars: starsSum,
+          topLanguages: sortedLangs
+        });
       })
-      .catch(() => {});
+      .catch(() => { });
   }, []);
 
   const categories = [
@@ -556,7 +578,7 @@ export default function App() {
 
       {/* PROJECTS SECTION */}
       <section id="projects" className="border-b border-zinc-800/80 py-20">
-        <div className="max-w-6xl mx-auto px-6 space-y-10">
+        <div className="max-w-6xl mx-auto px-6 space-y-8">
           <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div>
               <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-orange-500">
@@ -576,17 +598,54 @@ export default function App() {
                 <button
                   key={cat}
                   onClick={() => setSelectedCategory(cat)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-colors ${
-                    selectedCategory === cat
+                  className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-colors ${selectedCategory === cat
                       ? 'bg-orange-500 text-zinc-950 font-semibold'
                       : 'bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white'
-                  }`}
+                    }`}
                 >
                   {cat}
                 </button>
               ))}
             </div>
           </Reveal>
+
+          {/* COMPACT LIVE GITHUB TELEMETRY BAR */}
+          {githubStats.totalRepos && (
+            <Reveal>
+              <div className="rounded-xl border border-zinc-800 bg-zinc-900/40 px-5 py-3.5 flex flex-wrap items-center justify-between gap-4 text-xs font-mono">
+                <div className="flex flex-wrap items-center gap-6">
+                  <div className="flex items-center gap-2 text-zinc-300">
+                    <FolderGit2 className="w-4 h-4 text-orange-500" />
+                    <span>
+                      <strong className="text-white">{githubStats.totalRepos}</strong> Public Repos
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-2 text-zinc-300">
+                    <Star className="w-4 h-4 text-amber-400" />
+                    <span>
+                      <strong className="text-white">{githubStats.totalStars}</strong> Total Stars
+                    </span>
+                  </div>
+                  {githubStats.topLanguages.length > 0 && (
+                    <div className="hidden sm:flex items-center gap-2 text-zinc-400">
+                      <span className="text-zinc-500">Top Stack:</span>
+                      <span className="text-zinc-200">{githubStats.topLanguages.join(' · ')}</span>
+                    </div>
+                  )}
+                </div>
+
+                <a
+                  href="https://github.com/Nikita-Parjane27"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 text-orange-400 hover:text-orange-300 transition-colors"
+                >
+                  <span>@Nikita-Parjane27</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            </Reveal>
+          )}
 
           <div className="grid md:grid-cols-2 gap-6">
             {filteredProjects.map((project, idx) => {
@@ -834,10 +893,10 @@ export default function App() {
                     {formStatus === 'sending'
                       ? 'Sending...'
                       : formStatus === 'sent'
-                      ? 'Message Sent!'
-                      : formStatus === 'fallback'
-                      ? 'Opening Mail Client...'
-                      : 'Send Message'}
+                        ? 'Message Sent!'
+                        : formStatus === 'fallback'
+                          ? 'Opening Mail Client...'
+                          : 'Send Message'}
                   </span>
                 </button>
                 {formStatus === 'sent' && (
@@ -886,17 +945,15 @@ export default function App() {
             <div className="flex gap-2 border-b border-zinc-800 pb-3">
               <button
                 onClick={() => setModalTab('preview')}
-                className={`px-3 py-1.5 rounded-md text-xs font-mono ${
-                  modalTab === 'preview' ? 'bg-zinc-800 text-white' : 'text-zinc-400 hover:text-white'
-                }`}
+                className={`px-3 py-1.5 rounded-md text-xs font-mono ${modalTab === 'preview' ? 'bg-zinc-800 text-white' : 'text-zinc-400 hover:text-white'
+                  }`}
               >
                 Key Highlights
               </button>
               <button
                 onClick={() => setModalTab('architecture')}
-                className={`px-3 py-1.5 rounded-md text-xs font-mono ${
-                  modalTab === 'architecture' ? 'bg-zinc-800 text-white' : 'text-zinc-400 hover:text-white'
-                }`}
+                className={`px-3 py-1.5 rounded-md text-xs font-mono ${modalTab === 'architecture' ? 'bg-zinc-800 text-white' : 'text-zinc-400 hover:text-white'
+                  }`}
               >
                 System Architecture
               </button>
