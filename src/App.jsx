@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
 import {
   ArrowUpRight,
-  Code2,
-  Cpu,
+  Box,
+  CheckCircle2,
   Database,
   ExternalLink,
+  FileText,
   FolderGit2,
   Github,
   Layers,
@@ -14,15 +15,13 @@ import {
   Server,
   ShieldCheck,
   Terminal,
-  X,
-  CheckCircle2,
-  Sparkles,
-  Box
+  X
 } from 'lucide-react';
 import Hero3DCanvas from './components/Hero3DCanvas';
 
-// TIP: To use real screenshots, save your PNG/WebP screenshots inside /public/projects/
-// and set screenshot: "/projects/pragyan.png" etc.
+// Optional: Get a free access key at https://web3forms.com/ for instant in-page emails
+const WEB3FORMS_ACCESS_KEY = '7192cfda-e232-4a50-85e3-391a9be8230a';
+
 const PROJECTS = [
   {
     id: 'pragyan-ai',
@@ -30,7 +29,7 @@ const PROJECTS = [
     title: 'PRAGYAN AI',
     subtitle: 'Multi-Format AI Summarization & Sentiment Engine',
     category: 'AI & Full-Stack',
-    screenshot: '', // Add "/projects/pragyan.png" when ready
+    screenshot: '', // Set to '/projects/pragyan.png' once screenshot is added
     accent: 'from-orange-500/20 via-amber-500/10 to-zinc-900',
     tags: ['React', 'Flask', 'Python', 'PostgreSQL', 'Generative AI'],
     liveUrl: 'https://pragyan-ai-summarizer.netlify.app/',
@@ -55,7 +54,7 @@ const PROJECTS = [
     title: 'MilestoFund',
     subtitle: 'Milestone-Based Crowdfunding & AI Creator Suite',
     category: 'Full-Stack & FinTech',
-    screenshot: '', // Add "/projects/milestofund.png" when ready
+    screenshot: '', // Set to '/projects/milestofund.png' once screenshot is added
     accent: 'from-emerald-500/20 via-teal-500/10 to-zinc-900',
     tags: ['React', 'Node.js', 'Express', 'Supabase', 'Razorpay', 'Gemini AI'],
     liveUrl: 'https://milesto-fund-frontend.vercel.app/',
@@ -75,16 +74,41 @@ const PROJECTS = [
     ]
   },
   {
-    id: 'pras',
+    id: 'gemini-journal',
     num: '03',
+    title: 'Personal Gemini Journal',
+    subtitle: 'Cloud-Native AI Journal with Semantic RAG Search',
+    category: 'Cloud & AI',
+    screenshot: '', // Set to '/projects/gemini-journal.png' once screenshot is added
+    accent: 'from-cyan-500/20 via-sky-500/10 to-zinc-900',
+    tags: ['Python', 'Streamlit', 'Google Cloud Run', 'Firestore', 'Gemini API'],
+    liveUrl: 'https://github.com/Nikita-Parjane27',
+    githubUrl: 'https://github.com/Nikita-Parjane27',
+    description:
+      'Containerized AI journaling application deployed on Google Cloud Run with Firebase Authentication, per-user Cloud Firestore isolation, and semantic Retrieval-Augmented Generation (RAG) memory search.',
+    highlights: [
+      'Serverless container deployment on Google Cloud Run with automatic scaling',
+      'Strict per-user data isolation using Firebase Auth and Firestore security rules',
+      'Semantic RAG search powered by Gemini API to surface past reflections and insights'
+    ],
+    architecture: ['Streamlit UI', 'Docker on Cloud Run', 'Firebase Auth + Firestore', 'Gemini RAG Engine'],
+    mockStats: [
+      { label: 'Runtime', value: 'Cloud Run' },
+      { label: 'Retrieval', value: 'Semantic RAG' },
+      { label: 'Database', value: 'Firestore' }
+    ]
+  },
+  {
+    id: 'pras',
+    num: '04',
     title: 'PRAS (MeritScope)',
     subtitle: 'Progressive Result Analysis & NBA Criterion 4 System',
     category: 'Enterprise Web',
-    screenshot: '', // Add "/projects/pras.png" when ready
+    screenshot: '', // Set to '/projects/pras.png' once screenshot is added
     accent: 'from-blue-500/20 via-indigo-500/10 to-zinc-900',
     tags: ['React', 'Vite', 'Node.js', 'ExcelJS', 'Analytics'],
-    liveUrl: 'https://github.com/Nikita-Parjane27',
-    githubUrl: 'https://github.com/Nikita-Parjane27',
+    liveUrl: 'https://github.com/Nikita-Parjane27', // Update with PRAS repo/live URL
+    githubUrl: 'https://github.com/Nikita-Parjane27', // Update with PRAS repo URL
     description:
       'Full-stack academic analytics platform that parses semester-wise university Excel result sheets by Hall Ticket Number and automates NBA Criterion 4 accreditation reporting for engineering departments.',
     highlights: [
@@ -101,11 +125,11 @@ const PROJECTS = [
   },
   {
     id: 'github-analyzer',
-    num: '04',
+    num: '05',
     title: 'GitHub Repo Analyzer',
     subtitle: 'Automated Codebase & Stack Intelligence Tool',
     category: 'AI & Developer Tools',
-    screenshot: '', // Add "/projects/github-analyzer.png" when ready
+    screenshot: '', // Set to '/projects/github-analyzer.png' once screenshot is added
     accent: 'from-purple-500/20 via-pink-500/10 to-zinc-900',
     tags: ['Python', 'FastAPI', 'React', 'Gemini AI', 'GitHub API'],
     liveUrl: 'https://git-repo-analyzer.netlify.app/',
@@ -126,11 +150,11 @@ const PROJECTS = [
   },
   {
     id: 'bullet-ai',
-    num: '05',
+    num: '06',
     title: 'BulletAI',
     subtitle: 'ATS-Optimized Resume Bullet Rewriter',
     category: 'AI & Developer Tools',
-    screenshot: '', // Add "/projects/bulletai.png" when ready
+    screenshot: '', // Set to '/projects/bulletai.png' once screenshot is added
     accent: 'from-amber-500/20 via-orange-500/10 to-zinc-900',
     tags: ['React', 'Vite', 'Tailwind CSS', 'OpenAI API'],
     liveUrl: 'https://bullet-ai-rewritter.vercel.app/',
@@ -174,29 +198,58 @@ export default function App() {
   const [activeProject, setActiveProject] = useState(null);
   const [modalTab, setModalTab] = useState('preview');
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
-  const [formStatus, setFormStatus] = useState('idle');
+  const [formStatus, setFormStatus] = useState('idle'); // 'idle' | 'sending' | 'sent' | 'fallback'
 
-  const categories = ['All', 'AI & Full-Stack', 'Full-Stack & FinTech', 'Enterprise Web', 'AI & Developer Tools'];
+  const categories = [
+    'All',
+    'AI & Full-Stack',
+    'Full-Stack & FinTech',
+    'Cloud & AI',
+    'Enterprise Web',
+    'AI & Developer Tools'
+  ];
 
   const filteredProjects =
     selectedCategory === 'All'
       ? PROJECTS
       : PROJECTS.filter((p) => p.category === selectedCategory);
 
-  const handleFormSubmit = (e) => {
+  const handleFormSubmit = async (e) => {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.message) return;
     setFormStatus('sending');
-    setTimeout(() => {
-      const subject = encodeURIComponent(`Portfolio Inquiry from ${formData.name}`);
-      const body = encodeURIComponent(
-        `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
-      );
-      window.open(`mailto:nikita109520@gmail.com?subject=${subject}&body=${body}`, '_blank');
-      setFormStatus('sent');
-      setFormData({ name: '', email: '', message: '' });
-      setTimeout(() => setFormStatus('idle'), 4000);
-    }, 400);
+
+    if (WEB3FORMS_ACCESS_KEY) {
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_ACCESS_KEY,
+            subject: `Portfolio Inquiry from ${formData.name}`,
+            ...formData
+          })
+        });
+        const data = await res.json();
+        if (data.success) {
+          setFormStatus('sent');
+          setFormData({ name: '', email: '', message: '' });
+          setTimeout(() => setFormStatus('idle'), 5000);
+          return;
+        }
+      } catch {
+        // Fall through to mailto fallback
+      }
+    }
+
+    const subject = encodeURIComponent(`Portfolio Inquiry from ${formData.name}`);
+    const body = encodeURIComponent(
+      `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
+    );
+    window.open(`mailto:nikitaparjane27@gmail.com?subject=${subject}&body=${body}`, '_blank');
+    setFormStatus('fallback');
+    setFormData({ name: '', email: '', message: '' });
+    setTimeout(() => setFormStatus('idle'), 4000);
   };
 
   return (
@@ -217,7 +270,16 @@ export default function App() {
             <a href="#contact" className="hover:text-white transition-colors">Contact</a>
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
+            <a
+              href="/Nikita_Parjane_Resume.pdf"
+              target="_blank"
+              rel="noreferrer"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-900/70 text-xs font-mono text-zinc-200 hover:border-orange-500/50 hover:text-orange-400 transition-colors"
+            >
+              <FileText className="w-3.5 h-3.5 text-orange-500" />
+              <span>Resume</span>
+            </a>
             <a
               href="https://github.com/Nikita-Parjane27"
               target="_blank"
@@ -260,7 +322,7 @@ export default function App() {
               I architect scalable web applications, high-throughput REST APIs, and applied Generative AI products—combining clean frontend engineering with resilient cloud backends.
             </p>
 
-            <div className="flex flex-wrap items-center gap-4 pt-2">
+            <div className="flex flex-wrap items-center gap-3.5 pt-2">
               <a
                 href="#projects"
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-orange-500 hover:bg-orange-400 text-zinc-950 font-semibold text-sm transition-colors"
@@ -269,8 +331,17 @@ export default function App() {
                 <ArrowUpRight className="w-4 h-4" />
               </a>
               <a
+                href="/Nikita_Parjane_Resume.pdf"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-lg border border-zinc-800 hover:border-zinc-600 bg-zinc-900/60 text-zinc-200 font-medium text-sm transition-colors"
+              >
+                <FileText className="w-4 h-4 text-orange-400" />
+                <span>View Resume</span>
+              </a>
+              <a
                 href="#contact"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-lg border border-zinc-800 hover:border-zinc-600 bg-zinc-900/50 text-zinc-200 font-medium text-sm transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-lg border border-zinc-800 hover:border-zinc-600 bg-zinc-900/30 text-zinc-300 font-medium text-sm transition-colors"
               >
                 <span>Get In Touch</span>
               </a>
@@ -296,7 +367,7 @@ export default function App() {
             <div className="rounded-2xl border border-zinc-800 bg-zinc-950/60 backdrop-blur-sm p-2 relative">
               <div className="absolute top-3 left-4 z-10 flex items-center gap-1.5 text-[11px] font-mono text-zinc-500">
                 <Box className="w-3.5 h-3.5 text-orange-500" />
-                <span>INTERACTIVE 3D MESH · DRAG / HOVER</span>
+                <span>INTERACTIVE 3D MESH · DRAG TO ROTATE</span>
               </div>
               <Hero3DCanvas />
             </div>
@@ -453,7 +524,6 @@ export default function App() {
                         className="w-full h-full object-cover rounded-lg border border-zinc-700/80 shadow-2xl group-hover:scale-[1.02] transition-transform duration-300"
                       />
                     ) : (
-                      /* Interactive Browser UI Preview Frame when screenshot is not yet added */
                       <div className="w-full h-full rounded-lg border border-zinc-700/80 bg-[#09090B]/90 shadow-2xl p-3.5 flex flex-col justify-between group-hover:scale-[1.02] transition-transform duration-300">
                         <div className="flex items-center justify-between border-b border-zinc-800 pb-2">
                           <div className="flex items-center gap-1.5">
@@ -566,14 +636,14 @@ export default function App() {
 
             <div className="space-y-3 pt-2">
               <a
-                href="mailto:nikita109520@gmail.com"
+                href="mailto:nikitaparjane27@gmail.com"
                 className="flex items-center justify-between p-4 rounded-xl border border-zinc-800 bg-zinc-900/30 hover:border-zinc-700 transition-colors"
               >
                 <div className="flex items-center gap-3">
                   <Mail className="w-4 h-4 text-orange-500" />
                   <div>
                     <div className="text-xs text-zinc-500 font-mono">EMAIL</div>
-                    <div className="text-sm text-zinc-200">nikita109520@gmail.com</div>
+                    <div className="text-sm text-zinc-200">nikitaparjane27@gmail.com</div>
                   </div>
                 </div>
                 <ArrowUpRight className="w-4 h-4 text-zinc-500" />
@@ -655,13 +725,29 @@ export default function App() {
                 />
               </div>
 
-              <button
-                type="submit"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-orange-500 hover:bg-orange-400 text-zinc-950 font-semibold text-sm transition-colors"
-              >
-                <Send className="w-4 h-4" />
-                <span>{formStatus === 'sent' ? 'Opening Mail Client...' : 'Send Message'}</span>
-              </button>
+              <div className="flex flex-wrap items-center gap-4">
+                <button
+                  type="submit"
+                  disabled={formStatus === 'sending'}
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-orange-500 hover:bg-orange-400 disabled:opacity-60 text-zinc-950 font-semibold text-sm transition-colors"
+                >
+                  <Send className="w-4 h-4" />
+                  <span>
+                    {formStatus === 'sending'
+                      ? 'Sending...'
+                      : formStatus === 'sent'
+                      ? 'Message Sent!'
+                      : formStatus === 'fallback'
+                      ? 'Opening Mail Client...'
+                      : 'Send Message'}
+                  </span>
+                </button>
+                {formStatus === 'sent' && (
+                  <span className="text-xs font-mono text-emerald-400">
+                    Delivered directly to Nikita’s inbox.
+                  </span>
+                )}
+              </div>
             </form>
           </div>
         </div>
